@@ -1,0 +1,33 @@
+{
+  "pages": [
+    "pages/login/index",
+    "pages/home/index",
+    "pages/create/index",
+    "pages/messages/index",
+    "pages/orders/index",
+    "pages/order-detail/index",
+    "pages/chat/index",
+    "pages/profile/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "师生报修",
+    "navigationBarBackgroundColor": "#f8fbff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f4f8fb",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#64748b",
+    "selectedColor": "#0284c7",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/home/index", "text": "首页", "iconPath": "images/home.png", "selectedIconPath": "images/home-active.png" },
+      { "pagePath": "pages/create/index", "text": "报修", "iconPath": "images/create.png", "selectedIconPath": "images/create-active.png" },
+      { "pagePath": "pages/messages/index", "text": "消息", "iconPath": "images/messages.png", "selectedIconPath": "images/messages-active.png" },
+      { "pagePath": "pages/orders/index", "text": "工单", "iconPath": "images/orders.png", "selectedIconPath": "images/orders-active.png" },
+      { "pagePath": "pages/profile/index", "text": "我的", "iconPath": "images/profile.png", "selectedIconPath": "images/profile-active.png" }
+    ]
+  },
+  "style": "v2"
+}

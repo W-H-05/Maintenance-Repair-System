@@ -1,0 +1,95 @@
+<view class="container">
+  <view class="card hero-tech">
+    <view class="eyebrow">自主报修</view>
+    <view class="title">创建工单</view>
+    <view class="subtle">巡检发现问题直接建单，系统自动派发</view>
+  </view>
+
+  <view class="card">
+    <view class="field">
+      <text class="field-label">报修标题</text>
+      <input class="input" data-field="title" value="{{form.title}}" bindinput="inputChange" placeholder="例如：A4049 教室照明跳闸" />
+    </view>
+    <view class="grid">
+      <view class="field">
+        <text class="field-label">工种</text>
+        <picker range="{{trades}}" range-key="name" value="{{tradeIndex}}" bindchange="changeTrade">
+          <view class="picker">{{selectedTradeName}}</view>
+        </picker>
+      </view>
+      <view class="field">
+        <text class="field-label">故障类型</text>
+        <picker wx:if="{{hasFaultOptions}}" range="{{faultOptions}}" range-key="label" value="{{faultIndex}}" bindchange="changeFault">
+          <view class="picker">{{selectedFaultName}}</view>
+        </picker>
+        <view wx:else class="picker">当前工种暂无细分类型</view>
+      </view>
+      <view class="field">
+        <text class="field-label">区域</text>
+        <picker range="{{regions}}" range-key="name" value="{{regionIndex}}" bindchange="changeRegion">
+          <view class="picker">{{selectedRegionName}}</view>
+        </picker>
+      </view>
+      <view class="field">
+        <text class="field-label">具体地点</text>
+        <input class="input" data-field="locationCode" value="{{form.locationCode}}" bindinput="inputChange" placeholder="例如：A4049" />
+      </view>
+    </view>
+
+    <view class="list-item urgency-row top-space-md">
+      <text class="name">紧急程度</text>
+      <text class="urgency-label urgency-{{estimatedUrgency === '特急' ? 'critical' : estimatedUrgency === '紧急' ? 'urgent' : 'normal'}}">{{estimatedUrgency}}</text>
+    </view>
+
+    <view class="field">
+      <text class="field-label">问题描述</text>
+      <textarea class="textarea" data-field="description" value="{{form.description}}" bindinput="inputChange" placeholder="请尽量写清故障现象、位置、是否有异响或漏水等情况" />
+    </view>
+
+    <view wx:if="{{guides.length}}" class="list-item">
+      <view class="name">💡 报修前自查建议</view>
+      <block wx:for="{{guides}}" wx:key="*this">
+        <view class="desc">{{index + 1}}. {{item}}</view>
+      </block>
+    </view>
+
+    <view wx:if="{{selfCheckGuide.length}}" class="list-item">
+      <view class="name">📖 常见故障自查指南</view>
+      <block wx:for="{{selfCheckGuide}}" wx:for-index="catIdx" wx:key="category">
+        <view class="guide-section">
+          <view class="guide-category">{{item.icon}} {{item.category}}</view>
+          <block wx:for="{{item.items}}" wx:for-item="guide" wx:for-index="guideIdx" wx:key="title">
+            <view class="guide-item">
+              <view class="guide-title-row" data-cat="{{catIdx}}" data-idx="{{guideIdx}}" bindtap="toggleGuideDetail">
+                <text class="guide-title">{{guide.title}}</text>
+                <text class="guide-toggle">{{guide.expanded ? '收起 ▲' : '查看详情 ▼'}}</text>
+              </view>
+              <view wx:if="{{guide.expanded}}" class="guide-content">{{guide.content}}</view>
+            </view>
+          </block>
+        </view>
+      </block>
+    </view>
+
+    <view class="field">
+      <text class="field-label">联系电话</text>
+      <input class="input" type="number" data-field="contact" value="{{form.contact}}" bindinput="inputChange" placeholder="请输入联系电话" />
+    </view>
+
+    <view class="field">
+      <text class="field-label">现场图片</text>
+      <view class="preview-list" wx:if="{{form.images.length}}">
+        <view class="preview-item" wx:for="{{form.images}}" wx:key="*this">
+          <image src="{{item}}" mode="aspectFill" />
+        </view>
+      </view>
+      <view class="center-action top-space-sm">
+        <button class="btn-ghost wide-action-btn" bindtap="chooseImage">📷 上传图片</button>
+      </view>
+    </view>
+
+    <view class="center-action">
+      <button class="btn-primary wide-action-btn" bindtap="submit">📝 提交报修</button>
+    </view>
+  </view>
+</view>

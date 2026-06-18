@@ -1,0 +1,29 @@
+# 环境变量（包含密码、密钥等敏感信息）
+.env
+
+# 运行环境数据库
+# mrs-server/data/db.json
+
+# 备份文件
+*.bak*
+
+# 依赖
+node_modules/
+
+# Vue 构建产物（可选忽略）
+mrs-vue/dist/
+
+# 临时文件
+.tmp*
+*.tmp
+*.log
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# 操作系统
+.DS_Store
+Thumbs.db

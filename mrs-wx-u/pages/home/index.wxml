@@ -1,0 +1,67 @@
+<view class="container">
+  <view class="card hero">
+    <view class="eyebrow">校园报修服务</view>
+    <view class="title">{{displayName}}</view>
+    <view class="subtle">快速报修、实时追踪、在线支付、服务评价一站式处理</view>
+  </view>
+
+  <view class="card broadcast-card" wx:if="{{latestBroadcast}}">
+    <view class="broadcast-header">
+      <view class="section-title">📢 系统播报</view>
+      <text class="pill status-wait">最新</text>
+    </view>
+    <view class="name">{{latestBroadcast.title}}</view>
+    <view class="desc">{{latestBroadcast.content}}</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">📊 服务概览</view>
+    <view class="section-subtle">当前工单状态一目了然</view>
+    <view class="metrics-grid">
+      <view class="metric-card">
+        <text class="metric-label">处理中</text>
+        <text class="metric-value">{{dashboard.openOrders}}</text>
+      </view>
+      <view class="metric-card">
+        <text class="metric-label">待支付</text>
+        <text class="metric-value">{{dashboard.waitingPayment}}</text>
+      </view>
+      <view class="metric-card">
+        <text class="metric-label">待评价/已完成</text>
+        <text class="metric-value">{{dashboard.completed}}</text>
+      </view>
+      <view class="metric-card">
+        <text class="metric-label">登录账号</text>
+        <text class="metric-value" style="font-size:28rpx;">{{loginAccountText}}</text>
+      </view>
+    </view>
+    <view class="form-action-row top-space-md">
+      <button class="btn-primary" bindtap="openCreate">📝 立即报修</button>
+      <button class="btn-ghost" bindtap="openOrders">📋 查看工单</button>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{recentOrders.length}}">
+    <view class="section-title">📋 最近工单</view>
+    <view class="section-subtle">以下是你最近未完成的报修工单</view>
+    <block wx:for="{{recentOrders}}" wx:key="id">
+      <view class="list-item" data-id="{{item.id}}" bindtap="openDetail">
+        <view class="list-head">
+          <text class="name">{{item.title}}</text>
+          <view class="pill-row">
+            <text class="pill urgency-{{item.urgencyClass}}">{{item.urgency}}</text>
+            <text class="pill {{item.statusClass}}">{{item.status}}</text>
+          </view>
+        </view>
+        <view class="meta-row">
+          <text>{{item.orderNo}}</text>
+          <text>{{item.tradeName}}</text>
+        </view>
+        <view class="meta-row">
+          <text>{{item.locationText}}</text>
+          <text>{{item.feeText}}</text>
+        </view>
+      </view>
+    </block>
+  </view>
+</view>

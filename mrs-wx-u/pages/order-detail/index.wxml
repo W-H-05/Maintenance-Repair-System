@@ -1,0 +1,58 @@
+<view class="container" wx:if="{{order}}">
+  <view class="card hero">
+    <view class="eyebrow">工单详情</view>
+    <view class="title">{{order.title}}</view>
+    <view class="subtle">{{order.orderNo}} · {{order.locationText}}</view>
+  </view>
+
+  <view class="card">
+    <view class="row">
+      <view class="section-title">📋 工单状态</view>
+      <text class="pill {{order.statusClass}}">{{order.status}}</text>
+    </view>
+    <view class="detail-grid">
+      <view class="detail-item">
+        <text class="field-label">当前师傅</text>
+        <view class="desc">{{order.assigneeLabel}}</view>
+      </view>
+      <view class="detail-item">
+        <text class="field-label">材料费</text>
+        <view class="desc">{{order.materialFeeText}}</view>
+      </view>
+      <view class="detail-item">
+        <text class="field-label">人工费</text>
+        <view class="desc">{{order.laborFeeText}}</view>
+      </view>
+      <view class="detail-item">
+        <text class="field-label">总费用</text>
+        <view class="desc emphasis-text">{{order.feeText}}</view>
+      </view>
+      <view class="detail-item">
+        <text class="field-label">支付状态</text>
+        <view class="desc">{{order.paymentStatus}}</view>
+      </view>
+      <view class="detail-item">
+        <text class="field-label">创建时间</text>
+        <view class="desc">{{order.createdAtText}}</view>
+      </view>
+    </view>
+    <view class="desc top-space-md">{{order.description}}</view>
+    <view class="section-subtle" wx:if="{{order.paymentDeadlineText}}">⏰ 支付截止：{{order.paymentDeadlineText}}</view>
+    <view class="action-row-stretch" wx:if="{{order.showActionRow}}">
+      <button wx:if="{{order.canChat}}" class="btn-primary" bindtap="openChat">💬 联系师傅</button>
+      <button wx:if="{{order.canCancel}}" class="btn-ghost" bindtap="cancelOrder">取消工单</button>
+    </view>
+
+    <view class="payment-card" wx:if="{{order.showPaymentCard}}">
+      <view class="section-title">💳 费用支付</view>
+      <view class="section-subtle">{{paymentConfig.merchantName}}</view>
+      <view class="payment-amount">{{order.feeText}}</view>
+      <view class="payment-actions" wx:if="{{order.showOnlinePay}}">
+        <button class="btn-primary" bindtap="submitPayment">💰 微信支付</button>
+        <button class="btn-ghost" bindtap="submitOfflinePayment">📋 线下支付</button>
+      </view>
+      <view class="desc" wx:if="{{order.offlinePending}}">⏳ 线下支付已提交，等待管理员确认到账...</view>
+      <view class="section-subtle" wx:if="{{paymentConfig.note}}">{{paymentConfig.note}}</view>
+    </view>
+  </view>
+</view>

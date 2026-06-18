@@ -1,0 +1,200 @@
+<view class="container" wx:if="{{order}}">
+  <view class="card hero-tech">
+    <view class="eyebrow">工单处理</view>
+    <view class="title">{{order.title}}</view>
+    <view class="subtle">{{order.orderNo}} · {{order.locationText}}</view>
+    <view class="transfer-banner" wx:if="{{order.transferFromName}}">
+      <text>📩 由 {{order.transferFromName}} 转单</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="row">
+      <view class="section-title">📋 当前状态</view>
+      <text class="pill {{order.statusClass}}">{{order.status}}</text>
+    </view>
+    <view class="desc">{{order.description}}</view>
+    <view class="info-grid">
+      <view class="info-item">
+        <text class="field-label">报修人</text>
+        <view class="desc">{{order.reporterName}}</view>
+      </view>
+      <view class="info-item">
+        <text class="field-label">联系方式</text>
+        <view class="desc phone-link" data-phone="{{order.contact}}" bindtap="callPhone">{{order.contact}}</view>
+      </view>
+      <view class="info-item">
+        <text class="field-label">工种</text>
+        <view class="desc">{{order.tradeName}}</view>
+      </view>
+      <view class="info-item">
+        <text class="field-label">总费用</text>
+        <view class="desc emphasis-text">{{order.totalFeeText}}</view>
+      </view>
+      <view class="info-item">
+        <text class="field-label">支付状态</text>
+        <view class="desc">{{order.paymentStatus}}</view>
+      </view>
+      <view class="info-item">
+        <text class="field-label">地点</text>
+        <view class="desc">{{order.locationText}}</view>
+      </view>
+    </view>
+    <view class="preview-list" wx:if="{{order.hasImages}}">
+      <view class="preview-item" wx:for="{{order.images}}" wx:key="*this" data-index="{{index}}" bindtap="previewOrderImage">
+        <image src="{{item}}" mode="aspectFill" />
+      </view>
+    </view>
+    <view wx:if="{{!order.hasImages}}" class="empty">暂无现场图片</view>
+    <view class="action-row-stretch" wx:if="{{order.showPrimaryActions}}">
+      <button wx:if="{{order.canAccept}}" class="btn-primary" bindtap="acceptOrder">📥 立即接单</button>
+      <button wx:if="{{order.canChat}}" class="btn-ghost" bindtap="openChat">💬 联系报修人</button>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{order.showMaterialStage}}">
+    <view class="section-title">📦 材料申领</view>
+    <view class="grid">
+      <view class="field">
+        <text class="field-label">选择物料</text>
+        <picker range="{{materials}}" range-key="name" value="{{materialIndex}}" bindchange="changeMaterial">
+          <view class="picker">{{materialName}}</view>
+        </picker>
+      </view>
+      <view class="field">
+        <text class="field-label">数量</text>
+        <input class="input" type="number" value="{{requestQuantity}}" data-field="requestQuantity" bindinput="inputField" />
+      </view>
+    </view>
+    <view class="detail-grid top-space-md">
+      <view class="detail-item">
+        <text class="field-label">剩余库存</text>
+        <view class="desc">{{materialStockText}}</view>
+      </view>
+      <view class="detail-item">
+        <text class="field-label">参考单价</text>
+        <view class="desc">{{materialUnitPriceText}}</view>
+      </view>
+      <view class="detail-item full-item">
+        <text class="field-label">本次材料金额</text>
+        <view class="desc emphasis-text">{{requestAmountText}}</view>
+      </view>
+    </view>
+    <view class="field full">
+      <text class="field-label">申领原因</text>
+      <input class="input" value="{{requestReason}}" data-field="requestReason" bindinput="inputField" placeholder="例如：更换损坏配件" />
+    </view>
+    <view class="center-action">
+      <button class="btn-ghost single-center-btn" bindtap="submitRequest">{{requestButtonText}}</button>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{order.showQuoteStage}}">
+    <view class="section-title">💰 报价阶段</view>
+    <view class="detail-grid">
+      <view class="detail-item">
+        <text class="field-label">材料费（元）</text>
+        <view class="desc">{{quoteMaterialFeeText}}</view>
+      </view>
+      <view class="detail-item">
+        <text class="field-label">人工费（元）</text>
+        <input class="input" type="digit" value="{{laborFeeValue}}" data-field="laborFeeValue" bindinput="inputField" />
+      </view>
+      <view class="detail-item">
+        <text class="field-label">材料免费</text>
+        <view class="switch-line">
+          <switch checked="{{materialsFreeValue}}" bindchange="toggleMaterialsFree" color="#0D9488" />
+          <text>{{materialsFreeText}}</text>
+        </view>
+      </view>
+      <view class="detail-item full-item">
+        <text class="field-label">总费用（元）</text>
+        <view class="desc emphasis-text">{{quoteTotalText}}</view>
+      </view>
+    </view>
+    <view class="section-subtle">材料费按已申领物料自动累计，人工费可单独调整。</view>
+    <view class="center-action">
+      <button class="btn-primary wide-action-btn" bindtap="updatePrice">{{priceButtonText}}</button>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{order.showPaymentStage}}">
+    <view class="section-title">⏳ 支付等待中</view>
+    <view class="section-subtle">{{order.paymentHint}}</view>
+    <view class="section-subtle" wx:if="{{order.paymentDeadlineText}}">支付截止：{{order.paymentDeadlineText}}</view>
+  </view>
+
+  <view class="card" wx:if="{{order.showTransferButton}}">
+    <view class="section-title">🔄 转单给其他师傅</view>
+    <view class="section-subtle">将当前工单转派给其他师傅处理，转单后工单状态将变为"待接单"</view>
+    <view class="center-action top-space-md">
+      <button class="btn-transfer" bindtap="openTransferModal">选择师傅转单</button>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{order.showCompleteStage}}">
+    <view class="section-title">✅ 完工提交</view>
+    <view class="field full">
+      <text class="field-label">完工说明</text>
+      <textarea class="textarea" value="{{completeNote}}" data-field="completeNote" bindinput="inputField" placeholder="请填写维修结果、处理方式、后续建议"></textarea>
+    </view>
+    <block wx:if="{{completionImages.length}}">
+      <view class="preview-list">
+        <view class="preview-item" wx:for="{{completionImages}}" wx:key="*this" data-index="{{index}}" bindtap="previewCompletionImage">
+          <image src="{{item}}" mode="aspectFill" />
+        </view>
+      </view>
+    </block>
+    <block wx:if="{{!completionImages.length && order.hasCompletionPhotos}}">
+      <view class="preview-list">
+        <view class="preview-item" wx:for="{{order.completionPhotos}}" wx:key="*this" data-index="{{index}}" bindtap="previewCompletionImage">
+          <image src="{{item}}" mode="aspectFill" />
+        </view>
+      </view>
+    </block>
+    <view wx:if="{{!completionImages.length && !order.hasCompletionPhotos}}" class="empty">暂无完工图片</view>
+    <view class="form-action-row top-space-md">
+      <button class="btn-ghost" bindtap="chooseCompletionImages">📷 上传完工图片</button>
+      <button class="btn-primary" bindtap="completeJob">✅ 提交完工</button>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{!order.showCompleteStage && order.hasCompletionPhotos}}">
+    <view class="section-title">📷 完工图片</view>
+    <view class="preview-list">
+      <view class="preview-item" wx:for="{{order.completionPhotos}}" wx:key="*this" data-index="{{index}}" bindtap="previewCompletionImage">
+        <image src="{{item}}" mode="aspectFill" />
+      </view>
+    </view>
+    <view class="desc top-space-md">{{order.repairSummaryText}}</view>
+  </view>
+</view>
+<!-- 转单弹窗 -->
+<view class="modal-overlay" wx:if="{{showTransferModal}}" bindtap="closeTransferModal">
+  <view class="modal-content" catchtap="noop">
+    <view class="modal-header">
+      <text class="modal-title">选择转单师傅</text>
+      <text class="modal-close" bindtap="closeTransferModal">✕</text>
+    </view>
+    <view class="modal-body">
+      <block wx:if="{{techList.length === 0}}">
+        <view class="empty">暂无其他师傅可选</view>
+      </block>
+      <block wx:else>
+        <view class="tech-item {{selectedTechId === item.id ? 'tech-selected' : ''}}" wx:for="{{techList}}" wx:key="id" data-id="{{item.id}}" bindtap="selectTech">
+          <view class="tech-info">
+            <text class="tech-name">{{item.name}}</text>
+            <text class="tech-detail">{{item.tradeName}} · {{item.status}}</text>
+          </view>
+          <view class="tech-radio">
+            <view class="radio-dot" wx:if="{{selectedTechId === item.id}}"></view>
+          </view>
+        </view>
+      </block>
+    </view>
+    <view class="modal-footer">
+      <button class="btn-ghost" bindtap="closeTransferModal">取消</button>
+      <button class="btn-primary" bindtap="confirmTransfer" disabled="{{!selectedTechId}}">确认转单</button>
+    </view>
+  </view>
+</view>

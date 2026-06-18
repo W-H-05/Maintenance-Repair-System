@@ -1,0 +1,158 @@
+/* 页面样式统一使用 app.wxss */
+
+/* 转单按钮 */
+.btn-transfer {
+  background: #FFF3E0;
+  color: #E65100;
+  border: 2rpx solid #FFB74D;
+  font-size: 28rpx;
+  padding: 16rpx 32rpx;
+  border-radius: 16rpx;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* 转单来源横幅 */
+.transfer-banner {
+  margin-top: 16rpx;
+  padding: 12rpx 20rpx;
+  background: #FFF3E0;
+  border: 1rpx solid #FFB74D;
+  border-radius: 12rpx;
+  color: #E65100;
+  font-size: 26rpx;
+  font-weight: 500;
+}
+
+/* 转单弹窗 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  width: 85vw;
+  max-height: 70vh;
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32rpx 32rpx 16rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.modal-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+}
+
+.modal-close {
+  font-size: 36rpx;
+  color: #999;
+  padding: 8rpx;
+}
+
+.modal-body {
+  padding: 16rpx 0;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 20rpx;
+  padding: 24rpx 32rpx;
+  border-top: 1rpx solid #F0F0F0;
+}
+
+.modal-footer .btn-ghost {
+  background: #F5F5F5;
+  color: #666;
+  border: none;
+  font-size: 28rpx;
+  padding: 16rpx 36rpx;
+  border-radius: 12rpx;
+}
+
+.modal-footer .btn-primary {
+  background: #0D9488;
+  color: #FFFFFF;
+  border: none;
+  font-size: 28rpx;
+  padding: 16rpx 36rpx;
+  border-radius: 12rpx;
+}
+
+.modal-footer .btn-primary[disabled] {
+  background: #B0B0B0;
+  color: #E0E0E0;
+}
+
+.tech-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 32rpx;
+  border-bottom: 1rpx solid #F5F5F5;
+}
+
+.tech-item:active {
+  background: #F0FDF9;
+}
+
+.tech-selected {
+  background: #F0FDF9;
+}
+
+.tech-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.tech-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+}
+
+.tech-detail {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.tech-radio {
+  width: 44rpx;
+  height: 44rpx;
+  border: 2rpx solid #D0D0D0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tech-selected .tech-radio {
+  border-color: #0D9488;
+}
+
+.radio-dot {
+  width: 24rpx;
+  height: 24rpx;
+  background: #0D9488;
+  border-radius: 50%;
+}

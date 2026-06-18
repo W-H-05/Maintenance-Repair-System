@@ -1,0 +1,18 @@
+<view class="container login-page">
+  <view class="card hero">
+    <view class="eyebrow">校园报修系统</view>
+    <view class="title">师生登录</view>
+    <view class="subtle">使用学号登录，默认密码为学号后六位</view>
+  </view>
+  <view class="card">
+    <view class="field">
+      <text class="field-label">学号</text>
+      <input class="input" type="number" data-field="loginAccount" value="{{form.loginAccount}}" bindinput="inputChange" placeholder="请输入学号" />
+    </view>
+    <view class="field">
+      <text class="field-label">密码</text>
+      <input class="input" password data-field="password" value="{{form.password}}" bindinput="inputChange" placeholder="请输入登录密码" />
+    </view>
+    <button class="btn-primary" style="width:100%;margin-top:24rpx;" loading="{{submitting}}" bindtap="submit">登录</button>
+  </view>
+</view>

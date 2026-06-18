@@ -1,0 +1,181 @@
+{
+  "trades": [
+    {
+      "id": "trade-01",
+      "seq": "1",
+      "name": "水电维修",
+      "description": "1. 日常水电故障、管道/阀门漏水排查与维修； 2.空调故障前期排查； 3.参与学生宿舍疏通类维修",
+      "dispatchNote": "1. 按责任区进行派单； 2.达到一定工单量，将新报修单自动分配给数量较少的师傅； 3.漏水、空调维修按责任区派单，先行检查，非本专业可转单至空调或防水维修工种； 4.疏通维修按系统轮流接单",
+      "dispatchMode": "area-load",
+      "visibleToReporter": true,
+      "enabled": true,
+      "isOperational": true
+    },
+    {
+      "id": "trade-02",
+      "seq": "2",
+      "name": "木工维修",
+      "description": "1. 家具、门窗、床架、桌椅等木质设施维修； 2. 厕所门、宿舍木门等五金及结构维修； 3. 参与学生宿舍疏通类维修",
+      "dispatchNote": "1. 按责任区进行派单； 2.达到一定工单量，将新报修单自动分配给数量较少的师傅； 3.疏通维修按系统轮流接单",
+      "dispatchMode": "area-load",
+      "visibleToReporter": true,
+      "enabled": true,
+      "isOperational": true
+    },
+    {
+      "id": "trade-03",
+      "seq": "3",
+      "name": "热水维修",
+      "description": "热水设施、热水管道、热水供应系统故障巡检与维修",
+      "dispatchNote": "按报修类型直接派单",
+      "dispatchMode": "direct",
+      "visibleToReporter": true,
+      "enabled": true,
+      "isOperational": true
+    },
+    {
+      "id": "trade-04",
+      "seq": "4",
+      "name": "防水维修",
+      "description": "负责维修水电工前期排查，需要此工种维修的工单",
+      "dispatchNote": "此报修类型不向用户展示，仅用于维修工人之间转单操作。",
+      "dispatchMode": "transfer-only",
+      "visibleToReporter": false,
+      "enabled": true,
+      "isOperational": true
+    },
+    {
+      "id": "trade-05",
+      "seq": "5",
+      "name": "空调维修",
+      "description": "负责维修水电工前期排查，需要此工种维修的工单",
+      "dispatchNote": "此报修类型不向用户展示，仅用于维修工人之间转单操作。",
+      "dispatchMode": "transfer-only",
+      "visibleToReporter": false,
+      "enabled": true,
+      "isOperational": true
+    },
+    {
+      "id": "trade-06",
+      "seq": "6",
+      "name": "直饮水维修",
+      "description": "直饮水机、供水终端及相关供水设备故障处理与维护",
+      "dispatchNote": "按报修类型直接派单",
+      "dispatchMode": "direct",
+      "visibleToReporter": true,
+      "enabled": true,
+      "isOperational": true
+    },
+    {
+      "id": "trade-07",
+      "seq": "7",
+      "name": "门禁维修",
+      "description": "门禁、门锁、刷卡设备及宿舍门控系统维修与调试",
+      "dispatchNote": "按报修类型直接派单",
+      "dispatchMode": "direct",
+      "visibleToReporter": true,
+      "enabled": true,
+      "isOperational": true
+    },
+    {
+      "id": "trade-08",
+      "seq": "8",
+      "name": "绿化",
+      "description": "校园绿植日常养护、修剪、补种及绿化突发应急处置、白蚁消杀",
+      "dispatchNote": "按报修类型直接派单",
+      "dispatchMode": "direct",
+      "visibleToReporter": true,
+      "enabled": true,
+      "isOperational": true
+    },
+    {
+      "id": "trade-09",
+      "seq": "9",
+      "name": "消防维修",
+      "description": "消防栓、消防管道、喷淋装置、烟感探测器、消防报警系统等消防设施的巡检与故障维修",
+      "dispatchNote": "按报修类型直接派单",
+      "dispatchMode": "direct",
+      "visibleToReporter": true,
+      "enabled": true,
+      "isOperational": true
+    },
+    {
+      "id": "trade-10",
+      "seq": "10",
+      "name": "仓库负责人",
+      "description": "维修物料入库、出库、库存盘点、领用登记及备件管理",
+      "dispatchNote": "无派单相关需求（非维修执行岗位）",
+      "dispatchMode": "none",
+      "visibleToReporter": false,
+      "enabled": false,
+      "isOperational": false
+    },
+    {
+      "id": "trade-11",
+      "seq": "11",
+      "name": "对账管理员",
+      "description": "维修工单核对、维修费用对账、数据统计及各类报表生成",
+      "dispatchNote": "无派单相关需求（非维修执行岗位）",
+      "dispatchMode": "none",
+      "visibleToReporter": false,
+      "enabled": false,
+      "isOperational": false
+    },
+    {
+      "id": "trade-12",
+      "seq": "12",
+      "name": "超级管理员",
+      "description": "系统权限配置、角色管理、工单分配规则设置、系统数据维护及工单应急处理",
+      "dispatchNote": "负责派单规则设置，维修工人责任区域设置，不参与具体派单执行",
+      "dispatchMode": "none",
+      "visibleToReporter": false,
+      "enabled": false,
+      "isOperational": false
+    }
+  ],
+  "routingRules": {
+    "specialKeywords": {
+      "疏通": {
+        "keywords": [
+          "疏通",
+          "堵塞",
+          "下水",
+          "地漏堵",
+          "马桶堵"
+        ],
+        "mode": "rotation",
+        "targetTrades": [
+          "水电维修",
+          "木工维修"
+        ]
+      },
+      "漏水": {
+        "keywords": [
+          "漏水",
+          "渗水",
+          "滴水",
+          "冒水"
+        ],
+        "mode": "inspect-first",
+        "initialTrade": "水电维修",
+        "transferTrades": [
+          "防水维修"
+        ]
+      },
+      "空调": {
+        "keywords": [
+          "空调",
+          "制冷",
+          "制热",
+          "外机",
+          "挂机"
+        ],
+        "mode": "inspect-first",
+        "initialTrade": "水电维修",
+        "transferTrades": [
+          "空调维修"
+        ]
+      }
+    }
+  }
+}

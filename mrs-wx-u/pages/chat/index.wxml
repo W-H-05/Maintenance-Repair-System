@@ -1,0 +1,52 @@
+<view class="chat-page" wx:if="{{order}}">
+  <view class="chat-hero">
+    <view class="chat-peer">{{peerName}}</view>
+    <view class="chat-peer-subtle">{{peerSubtitle}}</view>
+  </view>
+
+  <scroll-view class="chat-scroll" scroll-y="true" scroll-with-animation="true" scroll-into-view="{{scrollTarget}}">
+    <view class="chat-stack">
+      <block wx:for="{{messages}}" wx:key="id" wx:for-item="message" wx:for-index="messageIndex">
+        <view class="chat-time">{{message.timeLabel}}</view>
+        <view class="chat-line {{message.rowClass}}" id="{{message.anchorId}}">
+          <view class="chat-avatar {{message.avatarClass}}">{{message.avatarText}}</view>
+          <view class="chat-message-block">
+            <view class="chat-sender">{{message.senderLabel}}</view>
+            <view class="chat-message-card {{message.bubbleClass}}">
+              <view wx:if="{{message.text}}" class="chat-message-text">{{message.text}}</view>
+              <view wx:if="{{message.images.length}}" class="chat-image-grid">
+                <view
+                  class="chat-image-item"
+                  wx:for="{{message.images}}"
+                  wx:key="*this"
+                  wx:for-item="image"
+                  wx:for-index="imageIndex"
+                  data-message-index="{{messageIndex}}"
+                  data-image-index="{{imageIndex}}"
+                  bindtap="previewMessageImage"
+                >
+                  <image src="{{image}}" mode="aspectFill" />
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </block>
+      <view wx:if="{{!messages.length}}" class="chat-empty">还没有聊天记录，先给师傅发条消息吧。</view>
+    </view>
+  </scroll-view>
+
+  <view class="chat-toolbar">
+    <textarea class="chat-input" value="{{draftText}}" bindinput="inputMessage" placeholder="请输入你想咨询的问题..." auto-height="true" maxlength="200" />
+    <view class="chat-draft-list" wx:if="{{draftImages.length}}">
+      <view class="chat-draft-item" wx:for="{{draftImages}}" wx:key="*this" data-index="{{index}}" bindtap="previewDraftImage">
+        <image src="{{item}}" mode="aspectFill" />
+        <view class="remove-chip" data-index="{{index}}" catchtap="removeDraftImage">移除</view>
+      </view>
+    </view>
+    <view class="chat-toolbar-actions">
+      <button class="chat-tool-button" bindtap="chooseMessageImages">图片</button>
+      <button class="btn-primary chat-send-button" bindtap="sendMessage">发送</button>
+    </view>
+  </view>
+</view>

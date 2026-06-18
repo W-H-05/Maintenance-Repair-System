@@ -1,0 +1,44 @@
+<view class="container">
+  <view class="card hero-tech">
+    <view class="eyebrow">个人中心</view>
+    <view class="title">{{viewer.account.name}}</view>
+    <view class="subtle">{{viewer.account.loginAccount}}</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">👤 账号信息</view>
+    <view class="detail-grid">
+      <view class="detail-item">
+        <text class="field-label">身份</text>
+        <view class="desc">{{identityLabel}}</view>
+      </view>
+      <view class="detail-item">
+        <text class="field-label">手机号</text>
+        <view class="desc phone-link" data-phone="{{phoneText}}" bindtap="callPhone">{{phoneText}}</view>
+      </view>
+      <view class="detail-item full-item">
+        <text class="field-label">部门/学院</text>
+        <view class="desc">{{departmentText}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">🔒 修改密码</view>
+    <view class="field">
+      <text class="field-label">当前密码</text>
+      <input class="input" password data-field="oldPassword" value="{{passwordForm.oldPassword}}" bindinput="inputPassword" placeholder="请输入当前密码" />
+    </view>
+    <view class="field">
+      <text class="field-label">新密码</text>
+      <input class="input" password data-field="newPassword" value="{{passwordForm.newPassword}}" bindinput="inputPassword" placeholder="至少6位新密码" />
+    </view>
+    <view class="field">
+      <text class="field-label">确认新密码</text>
+      <input class="input" password data-field="confirmPassword" value="{{passwordForm.confirmPassword}}" bindinput="inputPassword" placeholder="再次输入新密码" />
+    </view>
+    <view class="center-action">
+      <button class="btn-primary single-center-btn" bindtap="submitPasswordChange">保存新密码</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,39 @@
+<view class="container">
+  <view class="card hero-tech">
+    <view class="eyebrow">工单管理</view>
+    <view class="title">我的工单</view>
+    <view class="subtle">按状态快速切换，优先处理未完成工单</view>
+  </view>
+
+  <view class="card">
+    <view class="segment-bar">
+      <view wx:for="{{tabs}}" wx:key="key" class="{{item.className}}" data-tab="{{item.key}}" bindtap="switchTab">{{item.label}}</view>
+    </view>
+    <block wx:for="{{filteredOrders}}" wx:key="id">
+      <view class="list-item" data-id="{{item.id}}" bindtap="openDetail">
+        <view class="list-head">
+          <text class="name">{{item.title}}</text>
+          <view class="pill-row">
+            <text class="pill urgency-{{item.urgencyClass}}">{{item.urgency}}</text>
+            <text class="pill {{item.statusClass}}">{{item.status}}</text>
+          </view>
+        </view>
+        <view class="meta-row">
+          <text>{{item.orderNo}}</text>
+          <text>{{item.tradeName}}</text>
+        </view>
+        <view class="meta-row" wx:if="{{item.isTransfer}}">
+          <text class="transfer-hint">📩 由 {{item.transferFromName}} 转单</text>
+        </view>
+        <view class="meta-row">
+          <text>{{item.locationText}}</text>
+          <text>{{item.feeText}}</text>
+        </view>
+      </view>
+    </block>
+    <view wx:if="{{!filteredOrders.length}}" class="empty">
+      <view style="font-size:56rpx;margin-bottom:16rpx;">📭</view>
+      <view>暂无符合条件的工单</view>
+    </view>
+  </view>
+</view>

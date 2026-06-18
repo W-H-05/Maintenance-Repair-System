@@ -1,0 +1,35 @@
+{
+  "pages": [
+    "pages/login/index",
+    "pages/dashboard/index",
+    "pages/create/index",
+    "pages/pool/index",
+    "pages/messages/index",
+    "pages/jobs/index",
+    "pages/job-detail/index",
+    "pages/chat/index",
+    "pages/materials/index",
+    "pages/profile/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "师傅工作台",
+    "navigationBarBackgroundColor": "#f6fbf8",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#eef7f2",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#64748b",
+    "selectedColor": "#0f766e",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/dashboard/index", "text": "首页", "iconPath": "images/dashboard.png", "selectedIconPath": "images/dashboard-active.png" },
+      { "pagePath": "pages/pool/index", "text": "待接单", "iconPath": "images/pool.png", "selectedIconPath": "images/pool-active.png" },
+      { "pagePath": "pages/messages/index", "text": "消息", "iconPath": "images/messages.png", "selectedIconPath": "images/messages-active.png" },
+      { "pagePath": "pages/jobs/index", "text": "工单", "iconPath": "images/jobs.png", "selectedIconPath": "images/jobs-active.png" },
+      { "pagePath": "pages/profile/index", "text": "我的", "iconPath": "images/profile.png", "selectedIconPath": "images/profile-active.png" }
+    ]
+  },
+  "style": "v2"
+}

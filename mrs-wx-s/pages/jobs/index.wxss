@@ -1,0 +1,18 @@
+/* 页面样式统一使用 app.wxss */
+
+.transfer-mini {
+  background: #FFF3E0;
+  color: #E65100;
+  border: 1rpx solid #FFB74D;
+  font-size: 22rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 8rpx;
+  margin-left: 12rpx;
+}
+
+.transfer-hint {
+  color: #E65100;
+  font-size: 24rpx;
+  font-weight: 500;
+  padding: 4rpx 0;
+}

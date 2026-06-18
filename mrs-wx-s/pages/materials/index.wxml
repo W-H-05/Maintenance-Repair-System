@@ -1,0 +1,32 @@
+<view class="container">
+  <view class="card hero-tech">
+    <view class="eyebrow">材料申请</view>
+    <view class="title">库存与领料记录</view>
+    <view class="subtle">先看库存状态，再根据工单提交申领，审批通过后系统自动出库。</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">库存总览</view>
+    <block wx:for="{{materials}}" wx:key="id">
+      <view class="list-item">
+        <view class="list-head">
+          <text class="name">{{item.name}}</text>
+          <text class="pill {{item.alertStatusClass}}">{{item.alertStatus}}</text>
+        </view>
+        <view class="meta-row"><text>{{item.model}}</text><text>{{item.categoryName}}</text></view>
+        <view class="meta-row"><text>{{item.stockText}}</text><text>{{item.priceText}}</text></view>
+      </view>
+    </block>
+  </view>
+
+  <view class="card">
+    <view class="section-title">我的领料记录</view>
+    <block wx:for="{{materialRequests}}" wx:key="id">
+      <view class="timeline-item">
+        <view class="name">{{item.orderNo}} / {{item.status}}</view>
+        <view class="desc">{{item.reason}}</view>
+      </view>
+    </block>
+    <view wx:if="{{!materialRequests.length}}" class="empty">暂无领料记录</view>
+  </view>
+</view>

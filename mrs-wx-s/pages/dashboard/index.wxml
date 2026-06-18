@@ -1,0 +1,119 @@
+<view class="container">
+  <view class="card hero-tech">
+    <view class="eyebrow">维修工作台</view>
+    <view class="title">{{displayName}}</view>
+    <view class="subtle">{{tradeText}} · {{loginAccountText}}</view>
+    <view class="metrics-grid">
+      <view class="metric-card">
+        <text class="metric-label">待接单</text>
+        <text class="metric-value">{{availableOrderCount}}</text>
+      </view>
+      <view class="metric-card">
+        <text class="metric-label">待报价/支付</text>
+        <text class="metric-value">{{pendingQuoteCount}}</text>
+      </view>
+      <view class="metric-card">
+        <text class="metric-label">维修中</text>
+        <text class="metric-value">{{inProgressCount}}</text>
+      </view>
+      <view class="metric-card">
+        <text class="metric-label">待评价/完成</text>
+        <text class="metric-value">{{finishedCount}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card broadcast-card" wx:if="{{latestBroadcast}}">
+    <view class="broadcast-header">
+      <view class="section-title">📢 系统播报</view>
+      <text class="pill status-wait">最新</text>
+    </view>
+    <view class="name">{{latestBroadcast.title}}</view>
+    <view class="desc">{{latestBroadcast.content}}</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">🔧 阶段工作台</view>
+    <view class="section-subtle">接单、报价、支付和完工处理按阶段分开查看</view>
+    <view class="action-grid">
+      <navigator class="action-tile action-strong" open-type="switchTab" url="/pages/pool/index">
+        <text class="action-title">📥 待接单</text>
+        <text class="action-desc">查看系统派发和可抢工单</text>
+      </navigator>
+      <navigator class="action-tile" open-type="switchTab" url="/pages/jobs/index">
+        <text class="action-title">💰 报价收款</text>
+        <text class="action-desc">待报价、待支付和线下确认</text>
+      </navigator>
+      <navigator class="action-tile" open-type="switchTab" url="/pages/jobs/index">
+        <text class="action-title">🔨 维修中</text>
+        <text class="action-desc">跟进处理、上传完工图片</text>
+      </navigator>
+      <navigator class="action-tile" url="/pages/create/index">
+        <text class="action-title">📝 自主报修</text>
+        <text class="action-desc">巡检发现问题直接建单</text>
+      </navigator>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">📊 服务统计</view>
+    <view class="metrics-grid">
+      <view class="metric-card">
+        <text class="metric-label">平均响应</text>
+        <text class="metric-value">{{avgResponseMinutes}}</text>
+        <text class="section-subtle">分钟</text>
+      </view>
+      <view class="metric-card">
+        <text class="metric-label">平均维修</text>
+        <text class="metric-value">{{avgRepairMinutes}}</text>
+        <text class="section-subtle">分钟</text>
+      </view>
+      <view class="metric-card">
+        <text class="metric-label">综合评分</text>
+        <text class="metric-value" style="font-size:28rpx;">{{averageScoreText}}</text>
+      </view>
+      <view class="metric-card">
+        <text class="metric-label">累计完工</text>
+        <text class="metric-value">{{completedCount}}</text>
+        <text class="section-subtle">单</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">📌 最近流转工单</view>
+    <view class="section-subtle">优先关注刚刚进入当前阶段的工单</view>
+    <block wx:for="{{recentOrders}}" wx:key="id">
+      <view class="list-item" data-id="{{item.id}}" bindtap="openDetail">
+        <view class="list-head">
+          <text class="name">{{item.title}}</text>
+          <text class="pill {{item.statusClass}}">{{item.status}}</text>
+        </view>
+        <view class="meta-row">
+          <text>{{item.orderNo}}</text>
+          <text>{{item.tradeName}}</text>
+        </view>
+        <view class="meta-row" wx:if="{{item.isTransfer}}">
+          <text class="transfer-hint">📩 由 {{item.transferFromName}} 转单</text>
+        </view>
+        <view class="meta-row">
+          <text>{{item.locationText}}</text>
+          <text>{{item.feeText}}</text>
+        </view>
+      </view>
+    </block>
+    <view wx:if="{{!recentOrders.length}}" class="empty">暂无工单</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">🔔 提醒通知</view>
+    <view class="section-subtle">派单、收款确认和沟通消息都会在这里提醒</view>
+    <block wx:for="{{notifications}}" wx:key="id">
+      <view class="timeline-item">
+        <view class="name">{{item.title}}</view>
+        <view class="desc">{{item.content}}</view>
+      </view>
+    </block>
+    <view wx:if="{{!notifications.length}}" class="empty">暂无提醒</view>
+  </view>
+</view>
